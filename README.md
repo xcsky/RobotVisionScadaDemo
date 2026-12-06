@@ -1,5 +1,5 @@
 # RobotVisionScadaDemo
-C# WPF 工控上位机 Demo｜ModbusTCP + 配方管理 + 自动重连 + 通讯状态指示灯，
+C# WPF 工控上位机 Demo｜ModbusTCP + 配方管理 + 自动重连 + 通讯状态，
 适合学习练习，搭配 Modbus Slave 仿真软件调试。
 
 ## 一、环境依赖
