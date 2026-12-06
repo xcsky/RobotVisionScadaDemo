@@ -1,0 +1,40 @@
+﻿<Window x:Class="RobotVisionScadaDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="机器人视觉上位机整合Demo" Height="550" Width="780">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 按钮行 + 状态灯 -->
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+            <Button Content="连接PLC" Width="90" Margin="0 0 6 0" Click="BtnConnectPlc_Click"/>
+            <Button Content="开始轮询" Width="90" Margin="0 0 6 0" Click="BtnPollStart_Click"/>
+            <Button Content="停止轮询" Width="90" Margin="0 0 6 0" Click="BtnPollStop_Click"/>
+            <Button Content="保存配方" Width="90" Margin="0 0 6 0" Click="BtnSaveRecipe_Click"/>
+            <Button Content="加载配方" Width="90" Margin="0 0 6 0" Click="BtnLoadRecipe_Click"/>
+            <Button Content="写寄存器" Width="90" Click="BtnWriteReg_Click"/>
+
+            <Label x:Name="lblConnStatus" Content="未连接" Background="#ffcccc" Foreground="Black" Width="80" Margin="10 0 0 0" HorizontalContentAlignment="Center"/>
+        </StackPanel>
+
+        <!-- 配方输入行 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0 0 0 8">
+            <TextBlock Text="名称："/>
+            <TextBox x:Name="txtRecipeName" Width="100" Margin="4 0 10 0"/>
+            <TextBlock Text="X："/>
+            <TextBox x:Name="txtPosX" Width="80" Margin="4 0 10 0"/>
+            <TextBlock Text="Y："/>
+            <TextBox x:Name="txtPosY" Width="80" Margin="4 0 10 0"/>
+            <TextBlock Text="速度："/>
+            <TextBox x:Name="txtSpeed" Width="80" Margin="4 0 0 0"/>
+        </StackPanel>
+
+        <!-- 日志 -->
+        <TextBox Grid.Row="3" x:Name="txtLog" IsReadOnly="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+    </Grid>
+</Window>
